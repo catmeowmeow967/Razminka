@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 class MultiplicationWithoutOperator {
@@ -34,6 +35,39 @@ class MultiplicationWithoutOperator {
         return (b < 0) ? -result : result;
     }
 
+    // Метод 4. Через массив
+    public static int multiplyByArray(int a, int b) {
+        int sign = (a < 0) ^ (b < 0) ? -1 : 1;
+        a = Math.abs(a);
+        b = Math.abs(b);
+
+        int[] arr = new int[b];
+        for (int i = 0; i < b; i++) {
+            arr[i] = a;
+        }
+
+        int result = 0;
+        for (int val : arr) {
+            result += val;
+        }
+
+        return sign * result;
+    }
+
+    // Метод 5. Через квадраты
+    // Формула: a * b = ((a + b)² − a² − b²) / 2
+    public static int multiplyBySquares(int a, int b) {
+        int sum = a + b;
+        int sumSquared = square(sum);
+        int aSquared = square(a);
+        int bSquared = square(b);
+        return (sumSquared - aSquared - bSquared) / 2;
+    }
+
+    private static int square(int x) {
+        return (int) Math.pow(x, 2);
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -46,11 +80,9 @@ class MultiplicationWithoutOperator {
         System.out.println("Результат (сложение): " + multiplyByAddition(a, b));
         System.out.println("Результат (рекурсия): " + multiplyByAdditionRecursive(a, b));
         System.out.println("Результат (битовые сдвиги): " + multiplyByBits(a, b));
+        System.out.println("Результат (массив): " + multiplyByArray(a, b));
+        System.out.println("Результат (квадраты): " + multiplyBySquares(a, b));
 
         scanner.close();
     }
 }
-// массив
- // деление
-// квадратом
-
